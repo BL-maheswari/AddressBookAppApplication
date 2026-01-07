@@ -21,32 +21,32 @@ import jakarta.validation.Valid;
 @RestController
 public class AddressBookAppController {
 	@Autowired
-	 private AddressBookAppService addressBookAppService;
-	
-	 @PostMapping
+	private AddressBookAppService addressBookAppService;
+
+	@PostMapping
 	public ResponseDTO addbook(@Valid @RequestBody BookRequestDTO bookRequestDTO) {
 		return addressBookAppService.addBook(bookRequestDTO);
 	}
-	 @GetMapping("/{bookId}")
-	    public ResponseDTO getBookById(@PathVariable int bookId) {
-	        return addressBookAppService.getBookById(bookId);
-	    }
-	 
-	 @GetMapping
-	    public List<ResponseDTO> getAllBooks() {
-	        return addressBookAppService.getAllBooks();
-	    }
-	 @PutMapping
-	    public ResponseDTO updateBook(
-	            @RequestParam int bookId,
-	            @Valid @RequestBody BookRequestDTO bookRequestDto) {
-	        return addressBookAppService.updateBookById(bookId, bookRequestDto);
-	    }
-	 
-	 @DeleteMapping
-	    public String deleteBook(@RequestParam int bookId) {
-		 addressBookAppService.deleteBookById(bookId);
-	        return "Book deleted successfully";
-	    }
+
+	@GetMapping("/{bookId}")
+	public ResponseDTO getBookById(@PathVariable int bookId) {
+		return addressBookAppService.getBookById(bookId);
+	}
+
+	@GetMapping
+	public List<ResponseDTO> getAllBooks() {
+		return addressBookAppService.getAllBooks();
+	}
+
+	@PutMapping
+	public ResponseDTO updateBook(@RequestParam int bookId, @Valid @RequestBody BookRequestDTO bookRequestDto) {
+		return addressBookAppService.updateBookById(bookId, bookRequestDto);
+	}
+
+	@DeleteMapping
+	public String deleteBook(@RequestParam int bookId) {
+		addressBookAppService.deleteBookById(bookId);
+		return "Book deleted successfully";
+	}
 
 }

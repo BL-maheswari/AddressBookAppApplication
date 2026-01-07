@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.bridgelabz.springboot.addressbook.dto.BookRequestDTO;
 import com.bridgelabz.springboot.addressbook.dto.ResponseDTO;
+import com.bridgelabz.springboot.addressbook.exception.BookNotFoundException;
 import com.bridgelabz.springboot.addressbook.model.Book;
 import com.bridgelabz.springboot.addressbook.repository.AddressBookAppRepository;
 
@@ -73,7 +74,7 @@ public class AddressBookAppService implements IAddressBookAppService {
 
 	            return modelMapper.map(updatedBook, ResponseDTO.class);
 	        } else {
-	            throw new EntityNotFoundException("Book not found with id: " + bookId);
+	            throw new BookNotFoundException("Book not found with id: " + bookId);
 	        }
 	    }
 	 
@@ -85,7 +86,7 @@ public class AddressBookAppService implements IAddressBookAppService {
 	        if (optionalBook.isPresent()) {
 	        	addressBookAppRepository.delete(optionalBook.get());
 	        } else {
-	            throw new EntityNotFoundException("Book not found with id: " + bookId);
+	            throw new BookNotFoundException("Book not found with id: " + bookId);
 	        }
 	    }
 
