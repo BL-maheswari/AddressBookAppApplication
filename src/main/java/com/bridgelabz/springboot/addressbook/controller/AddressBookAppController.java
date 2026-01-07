@@ -16,13 +16,15 @@ import com.bridgelabz.springboot.addressbook.dto.BookRequestDTO;
 import com.bridgelabz.springboot.addressbook.dto.ResponseDTO;
 import com.bridgelabz.springboot.addressbook.service.AddressBookAppService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class AddressBookAppController {
 	@Autowired
 	 private AddressBookAppService addressBookAppService;
 	
 	 @PostMapping
-	public ResponseDTO addbook(@RequestBody BookRequestDTO bookRequestDTO) {
+	public ResponseDTO addbook(@Valid @RequestBody BookRequestDTO bookRequestDTO) {
 		return addressBookAppService.addBook(bookRequestDTO);
 	}
 	 @GetMapping("/{bookId}")
@@ -37,7 +39,7 @@ public class AddressBookAppController {
 	 @PutMapping
 	    public ResponseDTO updateBook(
 	            @RequestParam int bookId,
-	            @RequestBody BookRequestDTO bookRequestDto) {
+	            @Valid @RequestBody BookRequestDTO bookRequestDto) {
 	        return addressBookAppService.updateBookById(bookId, bookRequestDto);
 	    }
 	 
